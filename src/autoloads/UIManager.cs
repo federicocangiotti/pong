@@ -12,11 +12,27 @@ public partial class UIManager : Node
 
     public override void _Input(InputEvent @event)
     {
-        if (@event.IsActionPressed("MENU") && UiMenu != null)
+        if (@event.IsActionPressed("MENU") && HasValidMenu())
         {
             TogglePause();
             GetViewport().SetInputAsHandled();
         }
+    }
+
+    private bool HasValidMenu()
+    {
+        if (UiMenu == null)
+        {
+            return false;
+        }
+
+        if (GodotObject.IsInstanceValid(UiMenu))
+        {
+            return true;
+        }
+
+        UiMenu = null;
+        return false;
     }
 
     private void TogglePause()
@@ -27,7 +43,7 @@ public partial class UIManager : Node
     private void SetPaused(bool value)
     {
         GetTree().Paused = value;
-        if (UiMenu != null)
+        if (HasValidMenu())
         {
             UiMenu.Visible = value;
         }

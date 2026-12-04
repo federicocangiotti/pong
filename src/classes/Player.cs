@@ -12,14 +12,17 @@ public partial class Player : CharacterBody2D
     [Export]
     public int Speed { get; set; } = 500;
 
-    private Vector2 _screenSize;
+    private float _paddleHalfHeight = 80.0f;
 
     public override void _Ready()
     {
         // Assign node name based on PlayerId
         Name = "Player" + PlayerId;
 
-        _screenSize = GetViewport().GetVisibleRect().Size;
+        if (GetNodeOrNull<CollisionShape2D>("CollisionShape2D")?.Shape is RectangleShape2D shape)
+        {
+            _paddleHalfHeight = shape.Size.Y / 2.0f;
+        }
     }
 
     public override void _PhysicsProcess(double delta)
@@ -31,7 +34,11 @@ public partial class Player : CharacterBody2D
         {
             Vector2 position = Position;
             position.Y += inputDir * Speed * (float)delta;
-            position.Y = Mathf.Clamp(position.Y, 0, _screenSize.Y);
+
+            // Keep the whole paddle inside the viewport, even after a window resize.
+            float screenHeight = GetViewportRect().Size.Y;
+            position.Y = Mathf.Clamp(position.Y, _paddleHalfHeight, screenHeight - _paddleHalfHeight);
+
             Position = position;
         }
     }

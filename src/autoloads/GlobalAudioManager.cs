@@ -3,35 +3,39 @@ using Godot;
 public partial class GlobalAudioManager : Node
 {
     private AudioStreamPlayer _sfxWallBouncePlayer;
-    private AudioStreamPlayer _sfxRachetHitPlayer;
+    private AudioStreamPlayer _sfxRacketHitPlayer;
     private AudioStreamPlayer _sfxPointScoredPlayer;
 
     [Signal]
     public delegate void SfxWallBounceEventHandler();
 
     [Signal]
-    public delegate void SfxRachetHitEventHandler();
+    public delegate void SfxRacketHitEventHandler();
 
     [Signal]
     public delegate void SfxPointScoredEventHandler();
 
     public override void _Ready()
     {
-        _sfxWallBouncePlayer = new AudioStreamPlayer();
-        _sfxRachetHitPlayer = new AudioStreamPlayer();
-        _sfxPointScoredPlayer = new AudioStreamPlayer();
-
-        AddChild(_sfxWallBouncePlayer);
-        AddChild(_sfxRachetHitPlayer);
-        AddChild(_sfxPointScoredPlayer);
-
-        _sfxWallBouncePlayer.Stream = GD.Load<AudioStream>("res://assets/sounds/wall_bounce.wav");
-        _sfxRachetHitPlayer.Stream = GD.Load<AudioStream>("res://assets/sounds/racket_hit.wav");
-        _sfxPointScoredPlayer.Stream = GD.Load<AudioStream>("res://assets/sounds/point_scored.wav");
+        _sfxWallBouncePlayer = CreateSfxPlayer("res://assets/sounds/wall_bounce.wav");
+        _sfxRacketHitPlayer = CreateSfxPlayer("res://assets/sounds/racket_hit.wav");
+        _sfxPointScoredPlayer = CreateSfxPlayer("res://assets/sounds/point_scored.wav");
 
         SfxWallBounce += PlaySfxWallBounce;
-        SfxRachetHit += PlaySfxRachetHit;
+        SfxRacketHit += PlaySfxRacketHit;
         SfxPointScored += PlaySfxPointScored;
+    }
+
+    private AudioStreamPlayer CreateSfxPlayer(string streamPath)
+    {
+        var player = new AudioStreamPlayer
+        {
+            Bus = "SFX",
+            Stream = GD.Load<AudioStream>(streamPath),
+        };
+
+        AddChild(player);
+        return player;
     }
 
     public void PlaySfxWallBounce()
@@ -39,9 +43,9 @@ public partial class GlobalAudioManager : Node
         _sfxWallBouncePlayer.Play();
     }
 
-    public void PlaySfxRachetHit()
+    public void PlaySfxRacketHit()
     {
-        _sfxRachetHitPlayer.Play();
+        _sfxRacketHitPlayer.Play();
     }
 
     public void PlaySfxPointScored()

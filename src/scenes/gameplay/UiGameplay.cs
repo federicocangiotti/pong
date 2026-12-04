@@ -109,5 +109,7 @@ public partial class UiGameplay : Node
         }
 
         GameOverUi.Visible = true;
+        Player1Data.SetPhysicsProcess(false);
+        Player2Data.SetPhysicsProcess(false);
     }
 }

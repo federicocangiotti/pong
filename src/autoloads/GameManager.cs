@@ -4,6 +4,8 @@ public partial class GameManager : Node
 {
     private const int MaxRounds = 5;
 
+    private int _restartGeneration;
+
     public int RoundsPlayed { get; set; } = 0;
     public int FirstPlayerScore { get; set; } = 0;
     public int SecondPlayerScore { get; set; } = 0;
@@ -20,10 +22,6 @@ public partial class GameManager : Node
     [Signal]
     public delegate void UiGameOverEventHandler(string player);
 
-    public override void _Ready()
-    {
-    }
-    
     public void OnBallGoal(string player)
     {
         switch (player)
@@ -62,21 +60,34 @@ public partial class GameManager : Node
 
     private async void RestartAfterDelay()
     {
+        int generation = ++_restartGeneration;
+
         await ToSignal(GetTree().CreateTimer(3.0, false), SceneTreeTimer.SignalName.Timeout);
+
+        // Ignore the timer if the scene was restarted manually in the meantime.
+        if (generation != _restartGeneration)
+        {
+            return;
+        }
+
         RestartScene();
     }
 
     public void RestartScene()
     {
+        _restartGeneration++;
         GetTree().ReloadCurrentScene();
     }
 
     public void RestartGame()
     {
-        GetTree().ReloadCurrentScene();
+        _restartGeneration++;
+        GetTree().Paused = false;
+
         RoundsPlayed = 0;
         FirstPlayerScore = 0;
         SecondPlayerScore = 0;
-        GetTree().Paused = !GetTree().Paused;
+
+        GetTree().ReloadCurrentScene();
     }
 }

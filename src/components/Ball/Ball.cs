@@ -3,6 +3,7 @@ using Godot;
 public partial class Ball : CharacterBody2D
 {
     private const int SpeedIncrement = 50;
+    private const int MaxSpeed = 1500;
 
     private int _speed = 500;
     private Vector2 _direction = Vector2.Zero;
@@ -51,10 +52,10 @@ public partial class Ball : CharacterBody2D
         {
             case "Player1":
             case "Player2":
-                _speed += SpeedIncrement;
+                _speed = Mathf.Min(_speed + SpeedIncrement, MaxSpeed);
                 Velocity = _direction * _speed;
 
-                _audioManager.EmitSignal(GlobalAudioManager.SignalName.SfxRachetHit);
+                _audioManager.EmitSignal(GlobalAudioManager.SignalName.SfxRacketHit);
                 break;
             case "ScoreSpotLeft":
                 if (_hasNotBeenScored)

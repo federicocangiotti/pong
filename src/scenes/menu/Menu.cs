@@ -10,6 +10,15 @@ public partial class Menu : CanvasLayer
         Visible = GetTree().Paused;
     }
 
+    public override void _ExitTree()
+    {
+        var uiManager = GetNodeOrNull<UIManager>("/root/UIManager");
+        if (uiManager != null && uiManager.UiMenu == this)
+        {
+            uiManager.UiMenu = null;
+        }
+    }
+
     private void OnExitPressed()
     {
         GetTree().Quit();

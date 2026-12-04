@@ -52,6 +52,7 @@ public partial class Gameplay : Node2D
         _viewport.SizeChanged += PositionAndExtendWalls;
         _viewport.SizeChanged += PositionPlayers;
         _viewport.SizeChanged += PositionNet;
+        _viewport.SizeChanged += PositionBall;
 
         _ = InitializePositionsAsync();
     }
@@ -63,6 +64,7 @@ public partial class Gameplay : Node2D
             _viewport.SizeChanged -= PositionAndExtendWalls;
             _viewport.SizeChanged -= PositionPlayers;
             _viewport.SizeChanged -= PositionNet;
+            _viewport.SizeChanged -= PositionBall;
         }
     }
 
@@ -113,11 +115,13 @@ public partial class Gameplay : Node2D
 
     private void PositionBall()
     {
+        UpdateViewportSize();
         Ball.Position = new Vector2(_viewportSize.X / 2.0f, _viewportSize.Y / 2.0f);
     }
 
     private void PositionNet()
     {
+        UpdateViewportSize();
         Net.Points = new[]
         {
             new Vector2(_viewportSize.X / 2.0f, 0.0f),
