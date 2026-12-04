@@ -1,6 +1,6 @@
 # Pong
 
-Implementazione base di Pong, sviluppata in **Godot Engine 4.x** (GDScript, rendering Forward+).
+Implementazione base di Pong, sviluppata in **Godot Engine 4.x** (C#, rendering Forward+).
 
 ## Struttura del progetto
 
@@ -22,7 +22,8 @@ assets/
 
 ## Requisiti
 
-- [Godot Engine 4.x](https://godotengine.org/download)
+- [Godot Engine 4.x (.NET)](https://godotengine.org/download)
+- [.NET SDK 11.0+](https://dotnet.microsoft.com/download)
 - [Cartella /assets/](https://drive.google.com/drive/folders/1slXvAT2ZLM5pUcy_FYH6ADT4FvI23Tb3?usp=sharing)
 
 ## Avvio

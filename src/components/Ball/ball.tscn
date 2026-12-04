@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dyxulpad0111p"]
 
-[ext_resource type="Script" uid="uid://oa4xo2eo1avc" path="res://src/components/Ball/Ball.gd" id="1_hvdgx"]
+[ext_resource type="Script" uid="uid://dom8tupjandyn" path="res://src/components/Ball/Ball.cs" id="1_hvdgx"]
 [ext_resource type="Texture2D" uid="uid://dvsk7txbddlxg" path="res://assets/sprites/ball.png" id="2_5edv5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cxlvu"]

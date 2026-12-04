@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b4ugeunro1vht"]
 
 [ext_resource type="FontFile" uid="uid://cd62fbo5ql700" path="res://assets/fonts/my_3x5_tiny_mono_pixel_font.ttf" id="1_rhbjs"]
-[ext_resource type="Script" uid="uid://c60pi5rhc02me" path="res://src/ui/blink_effect.gd" id="2_a6ymo"]
+[ext_resource type="Script" uid="uid://vgmx7klr73i8" path="res://src/ui/BlinkEffect.cs" id="2_a6ymo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gyxn1"]
 bg_color = Color(0, 0, 0, 1)
@@ -12,7 +12,6 @@ border_width_bottom = 6
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_gyxn1"]
 script = ExtResource("2_a6ymo")
-metadata/_custom_type_script = "uid://c60pi5rhc02me"
 
 [node name="GameOver" type="CanvasLayer" unique_id=1140021317]
 layer = 2

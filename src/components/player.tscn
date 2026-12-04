@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://tx75anguril8"]
 
-[ext_resource type="Script" uid="uid://dbt74820jawsd" path="res://src/classes/Player.gd" id="1_6mmc7"]
+[ext_resource type="Script" uid="uid://b7pe7lcw80lel" path="res://src/classes/Player.cs" id="1_6mmc7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vueo4"]
 size = Vector2(16, 160)
 
 [node name="Player" type="CharacterBody2D" unique_id=769714329]
 script = ExtResource("1_6mmc7")
-player_name = "Aldo"
+PlayerName = "Aldo"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=330649384]
 position = Vector2(8, 0)

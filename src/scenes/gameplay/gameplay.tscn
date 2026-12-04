@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://b2qy7u6qfl60s"]
 
-[ext_resource type="Script" uid="uid://ccsctak0x1gox" path="res://src/scenes/gameplay/ui_gameplay.gd" id="1_ftmnj"]
-[ext_resource type="Script" uid="uid://ceqwq4wlyol3x" path="res://src/scenes/gameplay/gameplay.gd" id="2_lyj6l"]
+[ext_resource type="Script" uid="uid://dk7n8shxbqorv" path="res://src/scenes/gameplay/UiGameplay.cs" id="1_ftmnj"]
+[ext_resource type="Script" uid="uid://dq5tr4ua0vsv6" path="res://src/scenes/gameplay/Gameplay.cs" id="2_lyj6l"]
 [ext_resource type="PackedScene" uid="uid://dyxulpad0111p" path="res://src/components/Ball/ball.tscn" id="2_wh5i1"]
 [ext_resource type="PackedScene" uid="uid://tx75anguril8" path="res://src/components/player.tscn" id="3_lyj6l"]
 [ext_resource type="StyleBox" uid="uid://c26i3d48sc8x4" path="res://src/ui/panel_score.tres" id="4_wt0vg"]
 [ext_resource type="PackedScene" uid="uid://ci3enty35rui8" path="res://src/scenes/menu/menu.tscn" id="5_gyxn1"]
 [ext_resource type="FontFile" uid="uid://cd62fbo5ql700" path="res://assets/fonts/my_3x5_tiny_mono_pixel_font.ttf" id="5_wt0vg"]
-[ext_resource type="Script" uid="uid://c60pi5rhc02me" path="res://src/ui/blink_effect.gd" id="6_gyxn1"]
+[ext_resource type="Script" uid="uid://vgmx7klr73i8" path="res://src/ui/BlinkEffect.cs" id="6_gyxn1"]
 [ext_resource type="FontFile" uid="uid://i3wv8n0tgpsh" path="res://assets/fonts/bit5x3.ttf" id="6_lyj6l"]
 [ext_resource type="PackedScene" uid="uid://b4ugeunro1vht" path="res://src/scenes/game_over/game_over.tscn" id="10_jiblt"]
 [ext_resource type="AudioStream" uid="uid://dfp6pqchle08i" path="res://assets/sounds/wall_bounce.wav" id="11_copiv"]
@@ -32,26 +32,26 @@ script = ExtResource("6_gyxn1")
 [sub_resource type="RichTextEffect" id="RichTextEffect_jiblt"]
 script = ExtResource("6_gyxn1")
 
-[node name="Main" type="Node2D" unique_id=2069687470 node_paths=PackedStringArray("player1_data", "player2_data", "score_message_player1", "score_message_player2", "score_panel_player1", "score_panel_player2", "game_over_ui")]
+[node name="Main" type="Node2D" unique_id=2069687470 node_paths=PackedStringArray("Player1Data", "Player2Data", "ScoreMessagePlayer1", "ScoreMessagePlayer2", "ScorePanelPlayer1", "ScorePanelPlayer2", "GameOverUi")]
 script = ExtResource("1_ftmnj")
-player1_data = NodePath("Game/Player1")
-player2_data = NodePath("Game/Player2")
-score_message_player1 = NodePath("GameplayUI/HBoxContainer/Player1ScoreMessage")
-score_message_player2 = NodePath("GameplayUI/HBoxContainer/Player2ScoreMessage")
-score_panel_player1 = NodePath("GameplayUI/HBoxContainer/PlayerScores/PanelPlayer1/MarginContainer/Player1")
-score_panel_player2 = NodePath("GameplayUI/HBoxContainer/PlayerScores/PanelPlayer2/MarginContainer/Player2")
-game_over_ui = NodePath("GameOver")
+Player1Data = NodePath("Game/Player1")
+Player2Data = NodePath("Game/Player2")
+ScoreMessagePlayer1 = NodePath("GameplayUI/HBoxContainer/Player1ScoreMessage")
+ScoreMessagePlayer2 = NodePath("GameplayUI/HBoxContainer/Player2ScoreMessage")
+ScorePanelPlayer1 = NodePath("GameplayUI/HBoxContainer/PlayerScores/PanelPlayer1/MarginContainer/Player1")
+ScorePanelPlayer2 = NodePath("GameplayUI/HBoxContainer/PlayerScores/PanelPlayer2/MarginContainer/Player2")
+GameOverUi = NodePath("GameOver")
 
-[node name="Game" type="Node2D" parent="." unique_id=1115668315 node_paths=PackedStringArray("ball", "player1", "player2", "top_wall", "bottom_wall", "score_spot_left", "score_spot_right", "net")]
+[node name="Game" type="Node2D" parent="." unique_id=1115668315 node_paths=PackedStringArray("Ball", "Player1", "Player2", "TopWall", "BottomWall", "ScoreSpotLeft", "ScoreSpotRight", "Net")]
 script = ExtResource("2_lyj6l")
-ball = NodePath("Ball")
-player1 = NodePath("Player1")
-player2 = NodePath("Player2")
-top_wall = NodePath("TopWall")
-bottom_wall = NodePath("BottomWall")
-score_spot_left = NodePath("ScoreSpotLeft")
-score_spot_right = NodePath("ScoreSpotRight")
-net = NodePath("Net")
+Ball = NodePath("Ball")
+Player1 = NodePath("Player1")
+Player2 = NodePath("Player2")
+TopWall = NodePath("TopWall")
+BottomWall = NodePath("BottomWall")
+ScoreSpotLeft = NodePath("ScoreSpotLeft")
+ScoreSpotRight = NodePath("ScoreSpotRight")
+Net = NodePath("Net")
 
 [node name="Camera2D" type="Camera2D" parent="Game" unique_id=588531898]
 anchor_mode = 0
@@ -83,14 +83,14 @@ shape = SubResource("RectangleShape2D_jyhfs")
 
 [node name="Player1" parent="Game" unique_id=769714329 instance=ExtResource("3_lyj6l")]
 position = Vector2(50, 540)
-player_id = 1
+PlayerId = 1
 
 [node name="Player2" parent="Game" unique_id=2052927503 instance=ExtResource("3_lyj6l")]
 position = Vector2(1390, 540)
 rotation = 3.1415927
-player_id = 2
-player_name = "Giacomo"
-SPEED = 1000
+PlayerId = 2
+PlayerName = "Giacomo"
+Speed = 1000
 
 [node name="Net" type="Line2D" parent="Game" unique_id=1543242703]
 width = 6.0
@@ -188,6 +188,3 @@ bus = &"SFX"
 [node name="PointScored" type="AudioStreamPlayer" parent="." unique_id=1886524829]
 stream = ExtResource("13_e7en1")
 bus = &"SFX"
-
-[connection signal="goal" from="Game/Ball" to="Game" method="_on_ball_goal"]
-[connection signal="goal" from="Game/Ball" to="GameplayUI/HBoxContainer/PlayerScores" method="_on_ball_goal"]
